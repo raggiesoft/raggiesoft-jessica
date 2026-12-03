@@ -33,7 +33,11 @@ export const IMAGES = {
   ogCard: `${CDN_BASE}/og-jessica.jpg`,
   porchWatch: `${CDN_BASE}/jessica-porch-watch.jpg`,
   bearAndBug: `${CDN_BASE}/bear-and-bug-couch.jpg`,
-  shieldIcon: `${CDN_BASE}/jessica-hearth-shield.svg`
+  shieldIcon: `${CDN_BASE}/jessica-hearth-shield.svg`,
+  // Scene illustration from Episode 15, Chapter 8, Part 3 of The Rachel Narrative
+  // showing Kristin's first safe embrace in Renton, used on `/kristin-story`.
+  kristinSafeHug:
+    'https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg'
 } as const;
 
 // Blueprint for each pre-rendered route on https://jessica.raggiesoft.com.
@@ -47,7 +51,7 @@ export interface SiteRouteMeta {
   noindex?: boolean;
 }
 
-// All 5 canonical routes + our genuine HTTP 404 fallback page.
+// All 6 canonical routes + our genuine HTTP 404 fallback page.
 // Every seoTitle is <= 60 characters and every seoDescription is <= 155 characters.
 export const SITE_ROUTES: readonly SiteRouteMeta[] = [
   {
@@ -75,6 +79,15 @@ export const SITE_ROUTES: readonly SiteRouteMeta[] = [
     seoDescription:
       "Inside the Moosewood Drive study: Michael ('Bear') builds every RaggieSoft story and song while his sister Rachel ('Bug') tests every page beside him.",
     ogImage: IMAGES.bearAndBug,
+    inMainNav: true
+  },
+  {
+    path: '/kristin-story',
+    navLabel: 'Kristin’s Origin',
+    seoTitle: 'The Real-Life Kindness Behind Kristin | Jessica',
+    seoDescription:
+      'How a classmate on Pierce Transit Route 212A at Fort Steilacoom showed Michael the side-door elevator, saw through an abuser, and inspired Kristin.',
+    ogImage: IMAGES.kristinSafeHug,
     inMainNav: true
   },
   {
@@ -568,5 +581,111 @@ export const READING_RECOMMENDATIONS: readonly StoryRecommendation[] = [
     primaryLabel: 'Browse Story Crossroads',
     secondaryHref: 'https://books.raggiesoft.com/waystation',
     secondaryLabel: 'Read The Uncharted Waystation'
+  }
+];
+
+// ============================================================================
+// REAL-LIFE ORIGIN ARCHIVE FOR `/kristin-story`:
+// How Three Brief Encounters at Pierce College Fort Steilacoom Inspired Kristin
+// ============================================================================
+// Plain-English Teaching Note:
+//   Each `KristinOriginEncounter` object powers one interactive tab on
+//   `/kristin-story`, preserving the exact three-part real-life Washington
+//   memory that inspired Michael to create Kristin in *The Rachel Narrative*.
+export interface KristinOriginEncounter {
+  id: string;
+  tabLabel: string;
+  icon: string;
+  headline: string;
+  settingBadge: string;
+  paragraphs: readonly string[];
+  jessicaReflection: string;
+}
+
+export const KRISTIN_ORIGIN_ENCOUNTERS: readonly KristinOriginEncounter[] = [
+  {
+    id: 'route-212a-and-side-elevator',
+    tabLabel: '1. Route 212A & The Side Elevator',
+    icon: '🚌',
+    headline: '“Take the 212A—Never Take the 214” & Skipping the Front Stairs',
+    settingBadge: 'Lakewood Transit Center → Pierce College Fort Steilacoom',
+    paragraphs: [
+      'Shortly after arriving in Washington State, Michael needed to take his college entrance placement test at Pierce College Fort Steilacoom. For whatever reason that morning, his abuser stayed behind at the apartment they had over near Tacoma Mall. Michael caught Pierce Transit Route 3 from the mall down to Lakewood Transit Center and asked fellow waiting passengers which bus he needed to reach the college.',
+      'Several riders on the platform pointed him toward a friendly, five-foot-nine young woman of average build who said she was heading to the college herself and would gladly walk him to the Testing Center once they arrived. Right there on the island, she gave him the local commuter rule of thumb: “Take the 212A—never take the 214.” Route 214 wandered the long way around via the VA Hospital, whereas Route 212A was the straight shot down Steilacoom Boulevard.',
+      'They boarded the 212A together and talked along the ride so Michael could get the lay of the sprawling, multi-level concrete campus building before stepping off the bus. Instead of pointing him up the steep main exterior staircase—a heavy physical tax on legs tightened by Cerebral Palsy—she explained that there was a level side entrance right off the sidewalk leading straight to an elevator up to the main floor.',
+      'When the bus pulled onto campus, they walked in through that sidewalk-level side door together, rode the elevator up to the main floor, and stepped out right at the Testing Center. Michael thanked her warmly and they went their separate ways—only for his abuser to be waiting right outside the college entrance when his placement test finished to take him home.'
+    ],
+    jessicaReflection:
+      '“Notice how she never stared at Michael’s gait or made a big show out of avoiding the stairs—she just naturally routed him through the level side door to the elevator like any thoughtful friend would.”'
+  },
+  {
+    id: 'familiar-face-and-toothpick-remark',
+    tabLabel: '2. The Second Bus Ride',
+    icon: '🛗',
+    headline: 'A Friendly Familiar Face—and Possessive Resentment',
+    settingBadge: 'A Few Days Later • Returning for a Second Placement Test',
+    paragraphs: [
+      'A few days later, Michael and his abuser traveled out to Pierce College Fort Steilacoom together so she could take her own entrance placement test. Purely by chance at Lakewood Transit Center, they caught the exact same Route 212A bus as the helpful classmate from Michael’s first trip.',
+      'In a brand-new state thousands of miles from Virginia where he knew almost nobody, Michael was genuinely happy just to see a friendly, familiar face. True to her nature, she greeted them warmly, guided them up to the Testing Center once again, and this time also made sure to show them where both the restrooms and the student cafeteria were located.',
+      'Later that same day, Michael’s abuser blew up at him—demanding to know why he was supposedly interested in “that toothpick.” The classmate was a completely healthy, normal weight for her five-foot-nine frame; his abuser—who was heavily overweight, though not obese—was simply projecting raw, possessive resentment onto a polite stranger because Michael had dared to smile at a familiar face.'
+    ],
+    jessicaReflection:
+      '“Abusers hate everyday kindness from outsiders because even ten minutes of normal, unguarded warmth exposes how suffocating life at home has become.”'
+  },
+  {
+    id: 'seven-honest-words',
+    tabLabel: '3. “Hey You!” & Seven Honest Words',
+    icon: '💬',
+    headline: 'Seeing Through an Abuser on First Sight',
+    settingBadge: 'After the Breakup • Admissions Counseling Visit',
+    paragraphs: [
+      'After the breakup, Michael rode the bus back out to Pierce College Fort Steilacoom on his own to sit down with an admissions counselor and go over the results of his placement test.',
+      'Walking across campus, that same classmate spotted him and called out a warm, cheerful “Hey you!” Stopping to talk, Michael quietly asked her if she noticed anything different.',
+      'Realizing right away that he was standing there completely alone, her voice dropped into unmistakable disgust for the partner she had met just once: “Where’s your wife!?” Carrying the heavy, conditioned shame that survivors almost always feel right after an abuser walks out, Michael admitted in a small, miserable voice that she had left him.',
+      'She didn’t offer empty clichés. Even though she had met Michael’s abuser only one single time for a handful of minutes between the 212A bus, the side elevator, the restrooms, the cafeteria, and the Testing Center, she looked Michael straight in the eye with complete honesty and said: “Yeah, she did treat you like crap.”'
+    ],
+    jessicaReflection:
+      '“She had figured that woman out on first sight. Those seven honest words cut straight through months of gaslighting—and gave Michael a character worthy of guarding our family forever.”'
+  }
+];
+
+// Cards showing how those three real-life moments blossomed into Kristin's
+// in-universe role across *The Rachel Narrative* and RaggieSoft Backstage.
+export interface KristinStoryBridge {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+  href: string;
+  linkLabel: string;
+}
+
+export const KRISTIN_STORY_BRIDGES: readonly KristinStoryBridge[] = [
+  {
+    id: 'renton-safe-embrace',
+    badge: 'The Rachel Narrative • Episode 15, Chapter 8',
+    title: 'First Safe Embrace Outside His Sisters in Renton',
+    description:
+      'In the novel, that real-life five-foot-nine classmate blossomed into Kristin—Rachel’s best friend, University Place roommate, and the very first person outside Rachel and me whom Michael trusts enough to close his eyes and lean against after escaping Kent.',
+    href: 'https://books.raggiesoft.com/rachel/the-end-of-hell/building-the-fortress/part-3-the-lost-sentinel-the-perimeter-holds',
+    linkLabel: 'Read the Renton Embrace Scene →'
+  },
+  {
+    id: 'backstage-hug-evolution',
+    badge: 'RaggieSoft Backstage • Visual Archive',
+    title: 'The Evolution of Kristin’s Safe Hug',
+    description:
+      'Compare Michael’s earliest summer concept illustration—set alone in University Place—against the final November 2006 Renton living-room artwork witnessed side-by-side by Rachel and me.',
+    href: 'https://backstage.raggiesoft.com/books/rachel/the-evolution-of-kristins-safe-hug',
+    linkLabel: 'Open the Visual Backstage Archive →'
+  },
+  {
+    id: 'taps-route-212a-lore',
+    badge: 'Universal Backstage • Puget Sound Transit',
+    title: 'Route 212A vs. Route 214 & The Side-Door Elevator in Canon',
+    description:
+      'Inside our shared story universe, “Take the 212A down Steilacoom Boulevard—never take the 214 past the VA Hospital” and the sidewalk-level elevator to the Testing Center become the exact way Rachel and Kristin first bond at Lakewood Transit Center.',
+    href: 'https://backstage.raggiesoft.com/universal/regional-public-transit-and-multi-agency-passes',
+    linkLabel: 'Explore Universal Transit Lore →'
   }
 ];

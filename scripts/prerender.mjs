@@ -10,8 +10,8 @@
  *     1. Reads `dist/index.html` (which Vite already stamped with hashed CSS &
  *        Preact + Signals JS bundle links).
  *     2. Imports `.ssr-temp/entry-server.js` (`renderRoute` + `SITE_ROUTES`).
- *     3. Pre-renders all 5 canonical routes (`/`, `/seed-story`, `/bear-and-bug`,
- *        `/directory`, `/reading-list`) PLUS `/404.html`:
+ *     3. Pre-renders all 6 canonical routes (`/`, `/seed-story`, `/bear-and-bug`,
+ *        `/kristin-story`, `/directory`, `/reading-list`) PLUS `/404.html`:
  *          - Enforces `<= 60` char `<title>` and `<= 155` char `<meta description>`.
  *          - Injects canonical tags, complete OpenGraph + Twitter Cards, and
  *            clean Schema.org JSON-LD (`WebSite` + `AboutPage`).

@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  ============================================================================
+  index.html : Master HTML5 Document Shell for Jessica (jessica.raggiesoft.com)
+  ============================================================================
+  PLAIN-ENGLISH OVERVIEW (100-LEVEL WEB & ACCESSIBILITY GUIDE):
+    What is this file?
+      This is the root HTML5 skeleton used during local development and populated
+      at build time by scripts/prerender.mjs for every static page on
+      https://jessica.raggiesoft.com.
+
+    How Zero-Flash Daylight & Evening Lamp Coloring Works:
+      1. The color-scheme meta tag tells the browser before downloading CSS that
+         this page natively supports both bright Daylight Reading and warm Evening
+         Study Lamp themes, adapting native scrollbars and form inputs automatically.
+      2. The tiny inline script in the head restores a visitor's saved lamp choice
+         onto the root html tag before the first pixel is painted on screen so
+         there is never a jarring flash between light and dark backgrounds.
+      3. During build time, scripts/prerender.mjs replaces the SSR_HEAD and
+         SSR_OUTLET placeholders with each page's title, social preview cards,
+         structured search metadata, and pre-rendered HTML!
+  ============================================================================
+-->
+<html lang="en" data-lamp-mode="auto">
+  <head>
+    <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-P9RG9JVYB6');
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Tell browsers upfront that both light and dark color schemes are supported natively -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1512" media="(prefers-color-scheme: dark)" />
+
+    <!-- Synchronous Pre-Paint Lamp Restorer (Prevents Flash of Unstyled Background) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jessica_lamp_mode');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-lamp-mode', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>The Real-Life Kindness Behind Kristin | Jessica</title>
+    <meta name="description" content="How a classmate on Pierce Transit Route 212A at Fort Steilacoom showed Michael the side-door elevator, saw through an abuser, and inspired Kristin." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://jessica.raggiesoft.com/kristin-story" />
+    <link rel="icon" type="image/svg+xml" href="https://assets.raggiesoft.com/raggiesoft-jessica/images/jessica-hearth-shield.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jessica — Keeper of the House (RaggieSoft)" />
+    <meta property="og:title" content="The Real-Life Kindness Behind Kristin | Jessica" />
+    <meta property="og:description" content="How a classmate on Pierce Transit Route 212A at Fort Steilacoom showed Michael the side-door elevator, saw through an abuser, and inspired Kristin." />
+    <meta property="og:url" content="https://jessica.raggiesoft.com/kristin-story" />
+    <meta property="og:image" content="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg" />
+    <meta property="og:image:alt" content="Jessica Ragsdale in her manual wheelchair in the Moosewood Drive study with her brother Michael ('Bear') and sister Rachel ('Bug') behind her" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The Real-Life Kindness Behind Kristin | Jessica" />
+    <meta name="twitter:description" content="How a classmate on Pierce Transit Route 212A at Fort Steilacoom showed Michael the side-door elevator, saw through an abuser, and inspired Kristin." />
+    <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://jessica.raggiesoft.com/#website","url":"https://jessica.raggiesoft.com/","name":"Jessica — Keeper of the House (RaggieSoft Guide)","description":"Jessica Marie Ragsdale's guided tour of everything her brother Michael conceived and built across RaggieSoft, the November 2006 seed story, and Rachel's ('Bug') quality-testing desk.","inLanguage":"en-US","creator":{"@type":"Person","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"publisher":{"@type":"Organization","name":"RaggieSoft","url":"https://raggiesoft.com"}},{"@type":"AboutPage","@id":"https://jessica.raggiesoft.com/kristin-story#webpage","url":"https://jessica.raggiesoft.com/kristin-story","name":"The Real-Life Kindness Behind Kristin | Jessica","description":"How a classmate on Pierce Transit Route 212A at Fort Steilacoom showed Michael the side-door elevator, saw through an abuser, and inspired Kristin.","isPartOf":{"@id":"https://jessica.raggiesoft.com/#website"},"inLanguage":"en-US","license":"https://creativecommons.org/licenses/by-sa/4.0/"}]}</script>
+
+    <!-- Shared RaggieSoft Ecosystem Navigation Stylesheet -->
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261125g" />
+    <script type="module" crossorigin src="/assets/index-U9s0ONOT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dnvywqri.css">
+  </head>
+  <body>
+    <!-- Keyboard Skip Link: First Tab stop jumps straight past top bars to the main content -->
+    <a href="#main-content" class="js-skip-link">Skip to Jessica's welcome guide</a>
+
+    <!-- Global RaggieSoft Ecosystem Network Bar (Progressively enhanced by raggiesoft-network.js) -->
+    <nav class="rs-network-bar" aria-label="RaggieSoft Ecosystem Network">
+      <div class="rs-network-bar-inner">
+        <span class="rs-network-label">✦ RaggieSoft Network:</span>
+        <ul class="rs-network-links">
+          <li><a href="https://raggiesoft.com">🌐 Hub</a></li>
+          <li><a href="https://jessica.raggiesoft.com" aria-current="page" class="is-active">🛡️ Jessica</a></li>
+          <li><a href="https://books.raggiesoft.com">📚 Books</a></li>
+          <li><a href="https://music.raggiesoft.com">🎧 Music</a></li>
+          <li><a href="https://lore.raggiesoft.com">🧭 Lore</a></li>
+          <li><a href="https://waystation.raggiesoft.com">🔮 Waystation</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Preact + Signals Pre-Rendered Application Root -->
+    <div id="app"><div class="js-shell"><header class="js-header"><div class="js-header-inner"><a href="/" class="js-brand-link"><img src="https://assets.raggiesoft.com/raggiesoft-jessica/images/jessica-hearth-shield.svg" alt width="38" height="38" class="js-brand-icon" aria-hidden="true"/><span><span class="js-brand-title">Jessica • Keeper of the House</span><span class="js-brand-subtitle">Michael’s Vision • Big Sister’s Foundation • Bug’s QA</span></span></a><button type="button" class="rs-mobile-header-toggle" data-rs-mobile-toggle="true" data-open-label="Open menu" data-close-label="Close menu" aria-expanded="false" aria-controls="header-navigation-panel" aria-label="Open menu"><svg class="rs-icon-bars" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg><svg class="rs-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button><div id="header-navigation-panel" class="js-nav-row" data-rs-collapsible="true"><nav aria-label="Jessica's Study Pages"><ul class="js-nav-list"><li><a href="/" class="js-nav-link">Welcome Study</a></li><li><a href="/seed-story" class="js-nav-link">The Seed Story</a></li><li><a href="/bear-and-bug" class="js-nav-link">Bear &amp; Bug</a></li><li><a href="/kristin-story" class="js-nav-link is-active" aria-current="page">Kristin’s Origin</a></li><li><a href="/directory" class="js-nav-link">Project Stories</a></li><li><a href="/reading-list" class="js-nav-link">Books &amp; Songs</a></li></ul></nav><div class="js-lamp-switcher" role="group" aria-label="Reading light preference"><button type="button" class="js-lamp-btn" aria-pressed="true">Auto</button><button type="button" class="js-lamp-btn" aria-pressed="false">☀️ Daylight</button><button type="button" class="js-lamp-btn" aria-pressed="false">🕯️ Lamp</button></div><div class="rs-vdom-slot"></div></div></div></header><main id="main-content" class="js-main" tabindex="-1"><section class="js-hero" aria-labelledby="kristin-heading"><div><span class="js-eyebrow">🚌 Stories Behind the Characters • Lakewood &amp; Fort Steilacoom</span><h1 id="kristin-heading">The Real-Life Kindness Behind Kristin.</h1><p class="js-lead">In <a href="https://books.raggiesoft.com/rachel">The Rachel Narrative</a>, <strong>Kristin</strong> is Rachel’s best friend, University Place roommate, and one of the core protectors of our Moosewood Drive home. In real life, she grew from a friendly five-foot-nine classmate who crossed Michael’s path just <strong>three times</strong> on the bus to <strong>Pierce College Fort Steilacoom</strong>—sparing his legs from the front stairs, drawing an abuser’s petty jealousy, and seeing straight through the mistreatment on first sight.</p><blockquote class="js-quote-callout">“She only met Michael’s abuser one single time for a handful of minutes—and after the breakup, she looked my brother straight in the eye and said: ‘Yeah, she did treat you like crap.’”</blockquote><div class="js-cta-row"><a href="https://books.raggiesoft.com/rachel/the-end-of-hell/building-the-fortress/part-3-the-lost-sentinel-the-perimeter-holds" class="js-btn-primary">Read Kristin’s Safe Embrace in The Rachel Narrative</a><a href="https://backstage.raggiesoft.com/books/rachel/the-evolution-of-kristins-safe-hug" class="js-btn-secondary">View Visual Evolution on Backstage →</a><a href="/seed-story" class="js-btn-secondary">Read the November 2006 Seed Story</a></div></div><figure class="js-hero-figure"><img src="https://assets.raggiesoft.com/raggiesoft-books/images/scenes/rachel/b015/renton_kristin_first_safe_embrace_2006.jpg" alt="Inside Jessica's warm Renton living room on a snowy November 2006 evening, twenty-two-year-old Michael closes his eyes in unconditional safety as he rests his head against taller Kristin's chest on the sofa while Rachel sits beside him and Jessica watches from her manual wheelchair" width="1200" height="675" class="js-hero-img"/><figcaption class="js-figcaption">From a kind bus ride on Route 212A in real life to November 17, 2006 in <em>The Rachel Narrative</em>: Michael’s first safe embrace outside his two sisters.</figcaption></figure></section><section class="js-section" aria-labelledby="kristin-encounters-heading"><div class="js-section-header"><h2 id="kristin-encounters-heading">Three Rides Out to Pierce College Fort Steilacoom</h2><p>Select each moment below—or read all three in order—to see how one observant stranger helped cut through months of isolation in Washington State.</p></div><div class="js-Interactive-panel"><div class="js-pill-group" role="group" aria-label="Select each real-life Pierce College encounter"><button type="button" class="js-pill-btn" aria-pressed="true"><span aria-hidden="true">🚌 </span>1. Route 212A &amp; The Side Elevator</button><button type="button" class="js-pill-btn" aria-pressed="false"><span aria-hidden="true">🛗 </span>2. The Second Bus Ride</button><button type="button" class="js-pill-btn" aria-pressed="false"><span aria-hidden="true">💬 </span>3. “Hey You!” &amp; Seven Honest Words</button></div><div style="margin-top:1.35rem;"><span class="js-badge">Lakewood Transit Center → Pierce College Fort Steilacoom</span><h3><span aria-hidden="true">🚌 </span>“Take the 212A—Never Take the 214” &amp; Skipping the Front Stairs</h3><p>Shortly after arriving in Washington State, Michael needed to take his college entrance placement test at Pierce College Fort Steilacoom. For whatever reason that morning, his abuser stayed behind at the apartment they had over near Tacoma Mall. Michael caught Pierce Transit Route 3 from the mall down to Lakewood Transit Center and asked fellow waiting passengers which bus he needed to reach the college.</p><p>Several riders on the platform pointed him toward a friendly, five-foot-nine young woman of average build who said she was heading to the college herself and would gladly walk him to the Testing Center once they arrived. Right there on the island, she gave him the local commuter rule of thumb: “Take the 212A—never take the 214.” Route 214 wandered the long way around via the VA Hospital, whereas Route 212A was the straight shot down Steilacoom Boulevard.</p><p>They boarded the 212A together and talked along the ride so Michael could get the lay of the sprawling, multi-level concrete campus building before stepping off the bus. Instead of pointing him up the steep main exterior staircase—a heavy physical tax on legs tightened by Cerebral Palsy—she explained that there was a level side entrance right off the sidewalk leading straight to an elevator up to the main floor.</p><p>When the bus pulled onto campus, they walked in through that sidewalk-level side door together, rode the elevator up to the main floor, and stepped out right at the Testing Center. Michael thanked her warmly and they went their separate ways—only for his abuser to be waiting right outside the college entrance when his placement test finished to take him home.</p><div class="js-card-note"><strong>Jessica’s Note:</strong> “Notice how she never stared at Michael’s gait or made a big show out of avoiding the stairs—she just naturally routed him through the level side door to the elevator like any thoughtful friend would.”</div></div></div></section><section class="js-section" aria-labelledby="kristin-bridge-heading"><div class="js-section-header"><h2 id="kristin-bridge-heading">How Those Three Moments Live On Across RaggieSoft</h2><p>Every detail from Lakewood Transit Center—from skipping Route 214’s VA Hospital detour to taking the sidewalk-level elevator up to the Testing Center—now has a permanent home in our story universe.</p></div><div class="js-grid-3"><article class="js-card"><div><span class="js-badge">The Rachel Narrative • Episode 15, Chapter 8</span><h3>First Safe Embrace Outside His Sisters in Renton</h3><p>In the novel, that real-life five-foot-nine classmate blossomed into Kristin—Rachel’s best friend, University Place roommate, and the very first person outside Rachel and me whom Michael trusts enough to close his eyes and lean against after escaping Kent.</p></div><div class="js-cta-row"><a href="https://books.raggiesoft.com/rachel/the-end-of-hell/building-the-fortress/part-3-the-lost-sentinel-the-perimeter-holds" class="js-btn-secondary">Read the Renton Embrace Scene →</a></div></article><article class="js-card"><div><span class="js-badge">RaggieSoft Backstage • Visual Archive</span><h3>The Evolution of Kristin’s Safe Hug</h3><p>Compare Michael’s earliest summer concept illustration—set alone in University Place—against the final November 2006 Renton living-room artwork witnessed side-by-side by Rachel and me.</p></div><div class="js-cta-row"><a href="https://backstage.raggiesoft.com/books/rachel/the-evolution-of-kristins-safe-hug" class="js-btn-secondary">Open the Visual Backstage Archive →</a></div></article><article class="js-card"><div><span class="js-badge">Universal Backstage • Puget Sound Transit</span><h3>Route 212A vs. Route 214 &amp; The Side-Door Elevator in Canon</h3><p>Inside our shared story universe, “Take the 212A down Steilacoom Boulevard—never take the 214 past the VA Hospital” and the sidewalk-level elevator to the Testing Center become the exact way Rachel and Kristin first bond at Lakewood Transit Center.</p></div><div class="js-cta-row"><a href="https://backstage.raggiesoft.com/universal/regional-public-transit-and-multi-agency-passes" class="js-btn-secondary">Explore Universal Transit Lore →</a></div></article></div></section></main><footer class="js-footer"><div class="js-footer-inner"><ul class="js-footer-links" aria-label="RaggieSoft Destinations"><li><a href="https://raggiesoft.com">RaggieSoft Hub</a></li><li><a href="https://books.raggiesoft.com">RaggieSoft Book Reader</a></li><li><a href="https://music.raggiesoft.com">The Listening Room</a></li><li><a href="https://crossroads.raggiesoft.com">Story Crossroads</a></li><li><a href="https://cedarrun.raggiesoft.com">Cedar Run</a></li><li><a href="https://waystation.raggiesoft.com">The Uncharted Waystation</a></li><li><a href="https://lore.raggiesoft.com">Lore Encyclopedia</a></li><li><a href="https://corporate.raggiesoft.com">Licensing &amp; Media</a></li><li><a href="https://raggiesoft.com/about/privacy">Privacy Policy</a></li><li><a href="https://raggiesoft.com/about/terms">Terms of Service</a></li><li><a href="https://raggiesoft.com/about/ai-disclaimer">AI &amp; Creative Process | RaggieSoft Governance</a></li></ul><div class="js-disclaimer"><strong>Fictitious Persons &amp; Entities Disclaimer:</strong> All narrative characters (including Jessica, Michael, and Rachel Ragsdale in <em>The Rachel Narrative</em> and <em>The Quantum Directive</em>, as well as bands, biographies, and family histories), universities (CPI, VDU, NPU, The Forgers, The Crucible), corporations (Quantum Corporation, OmniCorp, Apex Records, Prairie Coachworks, Sainte-Claire), transit agencies (BRT, CVTA), in-universe legal filings, and narrative events across RaggieSoft are works of fiction. In real life, RaggieSoft, RaggieSoft Media, Engine Room Records, Ocean View Archives, and RaggieSoft Story Crossroads are unincorporated creative imprints of Michael P. Ragsdale.</div><p class="js-copyright">© 2026 Michael P. Ragsdale (RaggieSoft). Creative stories, artwork, and guides shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (commercial music licensing at <a href="https://raggiesoft.com/raggiesoft-media/licensing/commercial">RaggieSoft Media</a>); site code licensed under MIT.</p></div></footer></div></div>
+
+    <!-- Shared RaggieSoft Ecosystem Progressive Enhancement Script -->
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261125g" defer></script>
+  </body>
+</html>

@@ -31,6 +31,8 @@ import { useEffect } from 'preact/hooks';
 import {
   BUG_QA_DESKS,
   IMAGES,
+  KRISTIN_ORIGIN_ENCOUNTERS,
+  KRISTIN_STORY_BRIDGES,
   READING_RECOMMENDATIONS,
   SEED_TIMELINE,
   SIBLING_ROLES,
@@ -42,7 +44,7 @@ import {
 // ----------------------------------------------------------------------------
 // 1. MODULE-LEVEL REACTIVE SIGNALS (`@preact/signals`)
 // ----------------------------------------------------------------------------
-// Current page pathname (`/`, `/seed-story`, `/bear-and-bug`, `/directory`, `/reading-list`, or `/404`).
+// Current page pathname (`/`, `/seed-story`, `/bear-and-bug`, `/kristin-story`, `/directory`, `/reading-list`, or `/404`).
 const currentPathSignal = signal<string>('/');
 
 // Visitor's lighting preference: `'auto'` (follows device), `'light'` (Daylight), or `'dark'` (Evening Lamp).
@@ -53,9 +55,11 @@ const lampModeSignal = signal<LampMode>('auto');
 const roomCategorySignal = signal<RoomCategory>('all');
 const roomSearchSignal = signal<string>('');
 
-// Selected milestone index on `/seed-story` and selected QA desk ID on `/bear-and-bug`.
+// Selected milestone index on `/seed-story`, selected QA desk ID on `/bear-and-bug`,
+// and selected Pierce College encounter tab ID on `/kristin-story`.
 const activeMilestoneIdSignal = signal<string>(SEED_TIMELINE[2].id);
 const activeBugDeskIdSignal = signal<string>(BUG_QA_DESKS[0].id);
+const activeKristinEncounterIdSignal = signal<string>(KRISTIN_ORIGIN_ENCOUNTERS[0].id);
 
 // Derived reactive list (`computed`): recalculates automatically whenever the
 // visitor clicks a category pill or types into the room search box!
@@ -268,6 +272,13 @@ function HomeStudyView({ onNavigate }: { onNavigate: (path: string, e: MouseEven
             >
               Meet Bear &amp; His QA Bug
             </a>
+            <a
+              href="/kristin-story"
+              class="js-btn-secondary"
+              onClick={(e) => onNavigate('/kristin-story', e as unknown as MouseEvent)}
+            >
+              The Real-Life Kindness Behind Kristin
+            </a>
           </div>
         </div>
 
@@ -370,6 +381,13 @@ function SeedStoryView({ onNavigate }: { onNavigate: (path: string, e: MouseEven
               onClick={(e) => onNavigate('/bear-and-bug', e as unknown as MouseEvent)}
             >
               Next: Meet Bear &amp; Bug →
+            </a>
+            <a
+              href="/kristin-story"
+              class="js-btn-secondary"
+              onClick={(e) => onNavigate('/kristin-story', e as unknown as MouseEvent)}
+            >
+              Read Kristin’s Real-Life Origin →
             </a>
           </div>
         </div>
@@ -519,6 +537,160 @@ function BearAndBugView({ onNavigate }: { onNavigate: (path: string, e: MouseEve
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/**
+ * Route 3.5 (`/kristin-story`): The Real-Life Pierce College Kindness Behind Kristin.
+ *
+ * Plain-English Teaching Note:
+ *   This view tells the true three-encounter Washington memory—Pierce Transit
+ *   Route 212A vs. Route 214, the sidewalk-level side entrance and elevator to
+ *   the Testing Center at Pierce College Fort Steilacoom, the jealous "toothpick"
+ *   outburst, and the post-breakup seven-word reality check ("Yeah, she did treat
+ *   you like crap")—showing visitors how everyday human kindness inspired one of
+ *   our family's core protectors in *The Rachel Narrative*.
+ */
+function KristinStoryView({ onNavigate }: { onNavigate: (path: string, e: MouseEvent) => void }) {
+  const activeEncounter =
+    KRISTIN_ORIGIN_ENCOUNTERS.find((e) => e.id === activeKristinEncounterIdSignal.value) ??
+    KRISTIN_ORIGIN_ENCOUNTERS[0];
+
+  return (
+    <>
+      <section class="js-hero" aria-labelledby="kristin-heading">
+        <div>
+          <span class="js-eyebrow">🚌 Stories Behind the Characters • Lakewood &amp; Fort Steilacoom</span>
+          <h1 id="kristin-heading">The Real-Life Kindness Behind Kristin.</h1>
+          <p class="js-lead">
+            In <a href="https://books.raggiesoft.com/rachel">The Rachel Narrative</a>,{' '}
+            <strong>Kristin</strong> is Rachel’s best friend, University Place roommate, and one of
+            the core protectors of our Moosewood Drive home. In real life, she grew from a friendly
+            five-foot-nine classmate who crossed Michael’s path just <strong>three times</strong> on
+            the bus to <strong>Pierce College Fort Steilacoom</strong>—sparing his legs from the
+            front stairs, drawing an abuser’s petty jealousy, and seeing straight through the
+            mistreatment on first sight.
+          </p>
+          <blockquote class="js-quote-callout">
+            “She only met Michael’s abuser one single time for a handful of minutes—and after the
+            breakup, she looked my brother straight in the eye and said: ‘Yeah, she did treat you
+            like crap.’”
+          </blockquote>
+          <div class="js-cta-row">
+            <a
+              href="https://books.raggiesoft.com/rachel/the-end-of-hell/building-the-fortress/part-3-the-lost-sentinel-the-perimeter-holds"
+              class="js-btn-primary"
+            >
+              Read Kristin’s Safe Embrace in The Rachel Narrative
+            </a>
+            <a
+              href="https://backstage.raggiesoft.com/books/rachel/the-evolution-of-kristins-safe-hug"
+              class="js-btn-secondary"
+            >
+              View Visual Evolution on Backstage →
+            </a>
+            <a
+              href="/seed-story"
+              class="js-btn-secondary"
+              onClick={(e) => onNavigate('/seed-story', e as unknown as MouseEvent)}
+            >
+              Read the November 2006 Seed Story
+            </a>
+          </div>
+        </div>
+
+        <figure class="js-hero-figure">
+          <img
+            src={IMAGES.kristinSafeHug}
+            alt="Inside Jessica's warm Renton living room on a snowy November 2006 evening, twenty-two-year-old Michael closes his eyes in unconditional safety as he rests his head against taller Kristin's chest on the sofa while Rachel sits beside him and Jessica watches from her manual wheelchair"
+            width="1200"
+            height="675"
+            class="js-hero-img"
+          />
+          <figcaption class="js-figcaption">
+            From a kind bus ride on Route 212A in real life to November 17, 2006 in{' '}
+            <em>The Rachel Narrative</em>: Michael’s first safe embrace outside his two sisters.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* Interactive Three-Encounter Real-Life Story Reader */}
+      <section class="js-section" aria-labelledby="kristin-encounters-heading">
+        <div class="js-section-header">
+          <h2 id="kristin-encounters-heading">Three Rides Out to Pierce College Fort Steilacoom</h2>
+          <p>
+            Select each moment below—or read all three in order—to see how one observant stranger
+            helped cut through months of isolation in Washington State.
+          </p>
+        </div>
+
+        <div class="js-Interactive-panel">
+          <div
+            class="js-pill-group"
+            role="group"
+            aria-label="Select each real-life Pierce College encounter"
+          >
+            {KRISTIN_ORIGIN_ENCOUNTERS.map((enc) => (
+              <button
+                key={enc.id}
+                type="button"
+                class="js-pill-btn"
+                aria-pressed={activeEncounter.id === enc.id}
+                onClick={() => {
+                  activeKristinEncounterIdSignal.value = enc.id;
+                }}
+              >
+                <span aria-hidden="true">{enc.icon} </span>
+                {enc.tabLabel}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ marginTop: '1.35rem' }}>
+            <span class="js-badge">{activeEncounter.settingBadge}</span>
+            <h3>
+              <span aria-hidden="true">{activeEncounter.icon} </span>
+              {activeEncounter.headline}
+            </h3>
+            {activeEncounter.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+            <div class="js-card-note">
+              <strong>Jessica’s Note:</strong> {activeEncounter.jessicaReflection}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Full Printable / Scannable Three-Part Timeline Cards */}
+      <section class="js-section" aria-labelledby="kristin-bridge-heading">
+        <div class="js-section-header">
+          <h2 id="kristin-bridge-heading">How Those Three Moments Live On Across RaggieSoft</h2>
+          <p>
+            Every detail from Lakewood Transit Center—from skipping Route 214’s VA Hospital detour
+            to taking the sidewalk-level elevator up to the Testing Center—now has a permanent home
+            in our story universe.
+          </p>
+        </div>
+
+        <div class="js-grid-3">
+          {KRISTIN_STORY_BRIDGES.map((card) => (
+            <article key={card.id} class="js-card">
+              <div>
+                <span class="js-badge">{card.badge}</span>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+              </div>
+              <div class="js-cta-row">
+                <a href={card.href} class="js-btn-secondary">
+                  {card.linkLabel}
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </>
@@ -814,6 +986,9 @@ export function App({ initialPath = '/' }: { initialPath?: string }) {
         {activePath === '/' && <HomeStudyView onNavigate={handleInternalNavigate} />}
         {activePath === '/seed-story' && <SeedStoryView onNavigate={handleInternalNavigate} />}
         {activePath === '/bear-and-bug' && <BearAndBugView onNavigate={handleInternalNavigate} />}
+        {activePath === '/kristin-story' && (
+          <KristinStoryView onNavigate={handleInternalNavigate} />
+        )}
         {activePath === '/directory' && <DirectoryView />}
         {activePath === '/reading-list' && <ReadingListView />}
         {activePath === '/404' && <NotFoundView onNavigate={handleInternalNavigate} />}
