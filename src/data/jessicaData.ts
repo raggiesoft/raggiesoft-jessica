@@ -384,8 +384,8 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     category: 'guides',
     categoryLabel: 'Front Door & Guides',
     icon: '♿',
-    url: 'https://a11y.raggiesoft.com',
-    domainLabel: 'a11y.raggiesoft.com',
+    url: 'https://raggiesoftstudio.com/accessibility-studio',
+    domainLabel: 'raggiesoftstudio.com',
     jessicaExplanation:
       'When Michael worked at Old Dominion University helping move hundreds of online classes from ODU’s custom Personal Learning Environment (PLE) into Canvas, nobody asked him to write desktop software—he just saw teammates spending hours checking course pages one by one and quietly built a polite batch-scanning utility on his own initiative. Years later at our Virginia Beach desk, watching me navigate from my wheelchair and watching Rachel test every page by keyboard inspired him to turn that seed idea into RaggieSoft Accessibility Studio: a full Windows workstation studio where builders can see issues side-by-side and fix them cleanly.',
     bestFirstStep: 'Visit the Accessibility Studio showcase to see how side-by-side guided fixes and readable reports work.',
