@@ -289,9 +289,9 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     url: 'https://waystation.raggiesoft.com',
     domainLabel: 'waystation.raggiesoft.com',
     jessicaExplanation:
-      'Home to siblings Nolan and Gwen Lennox at the end of their fantasy adventure—and also our friendly safety net! Whenever anyone types a mistyped web address on RaggieSoft, Nolan and Gwen welcome them in and point them to the right world.',
+      'Home to siblings Nolan and Gwen Lennox and Nolan’s girlfriend Mallory Walsh across their two-world adventure—and also our friendly safety net! Whenever anyone types a mistyped web address on RaggieSoft, Nolan, Gwen, and Mallory welcome them in and point them to the right world.',
     bestFirstStep: 'Use the interactive Waystation compass to find a story mood that fits your evening.',
-    bugQaNote: 'Rachel intentionally typed dozens of goofy wrong links just to make sure Nolan and Gwen caught every one.'
+    bugQaNote: 'Rachel intentionally typed dozens of goofy wrong links just to make sure Nolan, Gwen, and Mallory caught every one.'
   },
   {
     id: 'stardust',
@@ -520,7 +520,7 @@ export const BUG_QA_DESKS: readonly BugChecklistDesk[] = [
       'Checking both bright Daylight mode and warm Evening Lamp mode for clear, gentle contrast.',
       'Making sure music and animations never blast automatically without your say-so.',
       'Testing keyboard Tab navigation and readable button labels across every menu.',
-      'Typing silly wrong addresses on purpose to confirm Nolan & Gwen catch lost visitors warmly.'
+      'Typing silly wrong addresses on purpose to confirm Nolan, Gwen & Mallory catch lost visitors warmly.'
     ]
   }
 ];

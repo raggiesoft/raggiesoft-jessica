@@ -710,7 +710,7 @@ function DirectoryView() {
           Every single project below started as a spark in Michael’s head, was tested side-by-side
           with Rachel (“Bug”), and lives safely under my roof. Here is the personal and creative
           story behind why each one exists—and if you ever want the fast A–Z portal map across the
-          whole network, Nolan and Gwen keep our single{' '}
+          whole network, Nolan, Gwen, and Mallory keep our single{' '}
           <a href="https://waystation.raggiesoft.com/realms">Global Directory at The Waystation</a>.
         </p>
       </div>
@@ -787,8 +787,8 @@ function NotFoundView({ onNavigate }: { onNavigate: (path: string, e: MouseEvent
       <p class="js-lead">
         Rachel and I just checked the floor plan, and there isn’t a page at this address on{' '}
         <strong>jessica.raggiesoft.com</strong>. You can head right back into my front study—or
-        visit Nolan and Gwen Lennox over at The Uncharted Waystation for a full compass to every
-        RaggieSoft world.
+        visit Nolan &amp; Gwen Lennox and Mallory Walsh over at The Uncharted Waystation for a full
+        compass to every RaggieSoft world.
       </p>
       <div class="js-cta-row">
         <a
