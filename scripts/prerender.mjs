@@ -112,6 +112,8 @@ function buildSeoHeadBlock({ seoTitle, seoDescription, canonicalUrl, ogImage, no
     `<meta property="og:description" content="${escapeHtml(seoDescription)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
+    `<meta property="og:image:secure_url" content="${escapeHtml(ogImage)}" />`,
+    `<meta property="og:image:type" content="${String(ogImage).split(/[?#]/)[0].toLowerCase().endsWith('.png') ? 'image/png' : (String(ogImage).split(/[?#]/)[0].toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/jpeg')}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="Jessica Ragsdale in her manual wheelchair in the Moosewood Drive study with her brother Michael ('Bear') and sister Rachel ('Bug') behind her" />`,
