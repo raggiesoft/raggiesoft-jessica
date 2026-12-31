@@ -104,7 +104,7 @@ export const SITE_ROUTES: readonly SiteRouteMeta[] = [
     navLabel: 'Books & Songs',
     seoTitle: 'Where to Read Our Family Story & Songs | Jessica',
     seoDescription:
-      'Start reading The Rachel Narrative and The Quantum Directive on RaggieSoft Book Reader alongside companion albums in The Listening Room.',
+      'Start reading The Rachel Narrative and The Quantum Directive on RaggieSoft Book Reader alongside companion albums in RaggieSoft Engine Room.',
     ogImage: IMAGES.bearAndBug,
     inMainNav: true
   },
@@ -219,7 +219,7 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     url: 'https://launcher.raggiesoft.com',
     domainLabel: 'launcher.raggiesoft.com',
     jessicaExplanation:
-      'Modern app launchers drive all three of us crazy with forced accounts, pop-ups, and background bloat. So Michael built RaggieSoft Launcher to unite Book Reader, The Listening Room, Backstage, and StoreTrainer in one quiet window—opening only when you ask, offering Express or Custom setup, and never deleting your offline books, albums, or saved game profiles.',
+      'Modern app launchers drive all three of us crazy with forced accounts, pop-ups, and background bloat. So Michael built RaggieSoft Launcher to unite Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer in one quiet window—opening only when you ask, offering Express or Custom setup, and never deleting your offline books, albums, or saved game profiles.',
     bestFirstStep: 'See all five desktop apps and how the built-in Software Update Wizard keeps them current in one click.',
     bugQaNote: 'Rachel tested Express Setup, Custom Setup, and every uninstaller checkbox to prove your offline files stay untouched!'
   },
@@ -239,7 +239,7 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
   },
   {
     id: 'music',
-    title: 'The Listening Room',
+    title: 'RaggieSoft Engine Room',
     subtitle: 'Full albums, follow-along lyrics, and band discographies',
     category: 'music',
     categoryLabel: 'Music & Bands',
@@ -247,7 +247,7 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     url: 'https://music.raggiesoft.com',
     domainLabel: 'music.raggiesoft.com',
     jessicaExplanation:
-      'Michael writes songs that live right inside his story worlds—from 1980s arena synth-rock to acoustic mountain folk and orchestral suites. The Listening Room lets you stream every album uninterrupted with synchronized, line-by-line lyrics.',
+      'Michael writes songs that live right inside his story worlds—from 1980s arena synth-rock to acoustic mountain folk and orchestral suites. RaggieSoft Engine Room lets you stream every album uninterrupted with synchronized, line-by-line lyrics.',
     bestFirstStep: 'Put on headphones, pick any album cover, and watch the lyrics highlight in time with the vocals.',
     bugQaNote: 'Rachel listens to every song with the lyric sheet open to verify every timestamp and word.'
   },
@@ -319,7 +319,7 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     jessicaExplanation:
       'Beyond The Stardust Engine, Michael produces music across six more distinct acts—Crimson Node, Firelight, Fractured Prisms, Mana Canvas, The Arctic Symphony Project, and The Paper Wall. Engine Room Records introduces the whole roster.',
     bestFirstStep: 'Explore the seven artist profiles to discover which musical style matches your favorite genre.',
-    bugQaNote: 'Rachel verified every band bio, accessibility commitment, and direct link into The Listening Room.'
+    bugQaNote: 'Rachel verified every band bio, accessibility commitment, and direct link into RaggieSoft Engine Room.'
   },
   {
     id: 'lore',
@@ -359,7 +359,7 @@ export const STUDIO_ROOMS: readonly StudioRoomItem[] = [
     url: 'https://nebulae.raggiesoft.com',
     domainLabel: 'nebulae.raggiesoft.com',
     jessicaExplanation:
-      'A calm, meditative corner of the studio where you can drift across glowing starfields inspired by Escape Velocity: Ad Astra—perfect as a quiet visual backdrop while streaming instrumental tracks from The Listening Room.',
+      'A calm, meditative corner of the studio where you can drift across glowing starfields inspired by Escape Velocity: Ad Astra—perfect as a quiet visual backdrop while streaming instrumental tracks from RaggieSoft Engine Room.',
     bestFirstStep: 'Put on Starfield Calibration or Sanctuary in Zero-G and let the nebula drift.',
     bugQaNote: 'Rachel makes sure motion stays gentle and pauseable for sensitive eyes.'
   },
@@ -487,7 +487,7 @@ export const BUG_QA_DESKS: readonly BugChecklistDesk[] = [
     icon: '🎵',
     headline: 'Listening With Headphones & Lyric Sheets Open',
     description:
-      'Whenever Michael masters a new album for The Listening Room, Bug puts on her headphones and watches every line of lyrics scroll alongside the singer.',
+      'Whenever Michael masters a new album for RaggieSoft Engine Room, Bug puts on her headphones and watches every line of lyrics scroll alongside the singer.',
     checks: [
       'Verifying that every sung line highlights right when the vocalist actually sings it.',
       'Catching homophones or misheard chorus words that an automated tool would miss.',
@@ -563,11 +563,11 @@ export const READING_RECOMMENDATIONS: readonly StoryRecommendation[] = [
   {
     id: 'crimson-node-listening',
     badge: 'Companion Music • Engine Room Records',
-    title: 'Crimson Node & The Stardust Engine in The Listening Room',
+    title: 'Crimson Node & The Stardust Engine in RaggieSoft Engine Room',
     description:
-      'Hear the exact songs playing on our desk speakers across the chapters—stream full albums with follow-along lyrics right inside The Listening Room.',
+      'Hear the exact songs playing on our desk speakers across the chapters—stream full albums with follow-along lyrics right inside RaggieSoft Engine Room.',
     primaryHref: 'https://music.raggiesoft.com',
-    primaryLabel: 'Open The Listening Room',
+    primaryLabel: 'Open RaggieSoft Engine Room',
     secondaryHref: 'https://stardust.raggiesoft.com',
     secondaryLabel: 'Visit The Stardust Engine'
   },
