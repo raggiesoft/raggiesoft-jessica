@@ -1048,7 +1048,25 @@ export function App({ initialPath = '/' }: { initialPath?: string }) {
           </div>
 
           <p class="js-copyright">
-            © 2026 Michael P. Ragsdale (RaggieSoft). Creative stories, artwork, and guides shared
+            ©{' '}
+            <span data-rs-copyright-start="2026">
+              {(() => {
+                try {
+                  const nyYr = Number.parseInt(
+                    new Intl.DateTimeFormat('en-US', {
+                      timeZone: 'America/New_York',
+                      year: 'numeric'
+                    }).format(new Date()),
+                    10
+                  );
+                  return Number.isFinite(nyYr) && nyYr > 2026 ? `2026–${nyYr}` : '2026';
+                } catch {
+                  const yr = new Date().getFullYear();
+                  return yr > 2026 ? `2026–${yr}` : '2026';
+                }
+              })()}
+            </span>{' '}
+            Michael P. Ragsdale (RaggieSoft). Creative stories, artwork, and guides shared
             under{' '}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (commercial
             music licensing at{' '}
